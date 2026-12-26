@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>@@ID@@</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url("assets/fonts/inter-latin.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#08090e;color:#f6f7ff;font-family:Inter,sans-serif}
+#root{width:1920px;height:1080px;display:flex;align-items:center;justify-content:center;gap:56px;overflow:hidden;
+background:radial-gradient(ellipse 66% 56% at 50% 20%,#363b6847,transparent 82%),#08090e}
+.glass{width:460px;height:460px;position:relative;display:grid;place-items:center;overflow:hidden;
+border-radius:48px;border:2px solid transparent;
+background:radial-gradient(ellipse 100% 86% at 88% 0%,#d8e4ff42,#a0adf215 48%,transparent 82%) padding-box,
+linear-gradient(215deg,#1b1e2c,#101117 60%,#0d0e14) padding-box,
+linear-gradient(225deg,#d8e4ff,#a0adf258 22%,#181a23 48%,#181a23 86%,#a0adf280) border-box;
+box-shadow:0 32px 70px #0009,inset 0 1px 4px #e6f1ff15}
+.glass:only-child{width:560px;height:560px}
+.glass img{width:58%;height:45%;object-fit:contain}
+.glass i{position:absolute;width:54%;height:160%;left:-85%;top:-30%;transform:rotate(22deg);
+background:linear-gradient(90deg,transparent,#d8e4ff18,transparent);pointer-events:none}
+</style>
+</head>
+<body>
+<main id="root" data-composition-id="@@ID@@" data-duration="@@SECONDS@@" data-width="1920" data-height="1080">
+    @@CARDS@@
+</main>
+<script>
+(() => {
+  const root = document.getElementById('root');
+  const seconds = Number(root.dataset.duration);
+  const cards = [...root.querySelectorAll('.glass')];
+  const tl = gsap.timeline({paused:true});
+  // Keep the first brand visible from frame zero and finish with a stable hold.
+  const unit = Math.min(seconds / 6, 1);
+  cards.forEach((card,i) => {
+    const start = i * .19 * unit;
+    tl.fromTo(card,{opacity:i ? 0 : .85,y:24,scale:.96},
+      {opacity:1,y:0,scale:1,duration:.48*unit,ease:'power3.out'},start);
+    const focus = seconds * (.22 + .56 * i / cards.length);
+    tl.fromTo(card.querySelector('i'),{xPercent:0},
+      {xPercent:440,duration:.94*unit,ease:'power2.inOut'},focus);
+    tl.to(card,{y:-10,scale:1.024,duration:.4*unit,repeat:1,yoyo:true,ease:'sine.inOut'},focus);
+  });
+  tl.to({}, {duration:seconds}, 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines[root.dataset.compositionId] = tl;
+})();
+</script>
+</body>
+</html>

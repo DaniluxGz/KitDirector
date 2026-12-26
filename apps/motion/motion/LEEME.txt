@@ -1,0 +1,4 @@
+Motion 2.1 | Instala solo esta carpeta en MotionGraphics/motion.
+Ejecuta node motion/setup.cjs desde MotionGraphics para localizar dependencias. Si faltan, node motion/setup.cjs --fetch instala solo los paquetes necesarios mediante npm dentro de motion. Requiere Node y npm. No restaura proyectos borrados.
+Usa motion/SKILL.md para dar instrucciones al asistente. La carpeta incluye los tres PNG de prueba del paquete comunitario. Conserva Logos-PNG/logos para las demás marcas.
+Los archivos resultantes quedan en componentes. Las escenas tienen la línea de tiempo pausada para HyperFrames. No se instala HyperFrames ni se modifica su configuración.
