@@ -1,44 +1,109 @@
-# KitDirector
+<p align="center">
+  <img src="docs/img/banner.png" alt="KitDirector: producción de video asistida por agentes de IA" width="100%">
+</p>
 
-Kit de producción audiovisual asistido por cualquier agente de IA con acceso a terminal (`agy`, Claude Code, OpenAI Codex CLI), adaptable a cualquier canal, idioma, identidad visual y formato.
+<h1 align="center">KitDirector</h1>
 
-## Principio de arquitectura
-- **`AGENTS.md`** es la única fuente de instrucciones del kit (`CLAUDE.md` solo apunta a él para Claude Code).
-- Toda la lógica ejecutable vive en **`scripts/`**, **`apps/`** y **`.agents/skills/`**, por lo que no depende de funciones exclusivas de un agente concreto.
-- El servidor MCP (`kitplugtoplay`) es **opcional**; `scripts/instalar.ps1` genera su configuración para cada agente (`.agents/mcp_config.json`, `.mcp.json` y `.codex/config.toml`).
+<p align="center"><b>Tú diriges. Los agentes producen.</b><br>
+Un kit para llevar tu idea desde la investigación hasta el video, con tu propio agente de IA.</p>
 
-## Compatibilidad de agentes
+<p align="center">
+  <img src="https://img.shields.io/badge/estado-beta-orange" alt="Estado: beta">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-blue" alt="Windows 10 y 11">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/licencia-MIT-green" alt="Licencia MIT">
+</p>
 
-| Agente | Archivo de entrada | Config MCP opcional | Nota de ejecución | Estado |
-|---|---|---|---|---|
-| **Antigravity CLI (`agy`)** | `AGENTS.md` | `.agents/mcp_config.json` | Soporta `crear_motion` vía MCP | **no probado** |
-| **Claude Code** | `CLAUDE.md` → `AGENTS.md` | `.mcp.json` | En Motion usa `apps/motion/` por terminal | **no probado** |
-| **OpenAI Codex CLI** | `AGENTS.md` | `.codex/config.toml` | En Motion usa `apps/motion/` por terminal | **no probado** |
+## ¿Qué problema resuelve?
+
+Producir un video obliga a saltar entre investigación, guion, edición y animación. KitDirector reúne ese proceso en una sola carpeta que tu agente sabe leer, adaptada a tu canal, tu voz y tu estilo.
+
+## Cómo funciona
+
+<p align="center">
+  <img src="docs/img/flujo.png" alt="De la idea al video: investigar, escribir, dirigir y editar" width="100%">
+</p>
+
+| Etapa | Qué incluye |
+|---|---|
+| 🔎 **Investigar** | App de escritorio para analizar temas en YouTube |
+| ✍️ **Escribir** | Skills de narrativa y guion, con validación automática |
+| 🎬 **Dirigir** | Plan de escenas y revisión del texto para voz |
+| ✨ **Animar** | Motion graphics con HyperFrames |
+| 🎞️ **Editar** | Montaje con FFmpeg y transcripción local con Whisper |
+
+## Empieza en 3 pasos
+
+1. Descarga o clona el repositorio:
+   ```powershell
+   git clone https://github.com/TU_USUARIO/KitDirector.git
+   ```
+2. Abre la carpeta con tu agente (o ejecuta `INICIAR.bat` si usas `agy`).
+3. Escribe: **`Configura mi kit`**
+
+El agente revisa tu equipo, te pide permiso para instalar lo que falte, crea tu perfil y te propone tu primer video.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    U[Tú] --> A[Agente de IA]
+    A --> I[AGENTS.md]
+    I --> S[Skills editoriales]
+    S --> R[Research]
+    S --> M[Motion]
+    S --> E[AutoEdit]
+    P[(Tu perfil)] --> S
+    R --> V[Tu proyecto]
+    M --> V
+    E --> V
+```
+
+- **Independiente del agente:** `AGENTS.md` es la fuente de instrucciones y la lógica vive en `scripts/`, `apps/` y `.agents/skills/`.
+- **Personalizable:** la identidad de cada canal está separada del motor, en `perfil/`.
+- **MCP opcional:** el instalador genera la configuración para cada agente.
+
+## Compatibilidad
+
+| Agente | Estado |
+|---|---|
+| Antigravity CLI (`agy`) | 🟡 Por probar |
+| Claude Code | 🟡 Por probar |
+| OpenAI Codex CLI | 🟡 Por probar |
 
 ## Requisitos
+
 - Windows 10 u 11
-- Un agente de IA con acceso a terminal (`agy`, Claude Code o Codex CLI)
-- Python 3.11 o superior
-- Node.js LTS y npm
-- FFmpeg y FFprobe (con soporte de filtro `whisper` para transcripción local)
-- HyperFrames CLI (opcional, necesario para renderizar escenas de Motion)
+- Un agente de IA con acceso a terminal (según el agente, puede requerir un plan de pago)
+- Python 3.11+, Node.js LTS y npm
+- FFmpeg y FFprobe (con filtro `whisper` para transcribir)
+- HyperFrames CLI, solo para renderizar animaciones
 
-## Inicio rápido
-1. Clona o descarga este repositorio.
-2. Abre la carpeta con tu agente con terminal (o ejecuta `INICIAR.bat` si usas `agy`).
-3. Escribe: **`Configura mi kit`**.
+## Estado del proyecto
 
-El agente ejecutará `scripts/diagnostico.ps1`, te pedirá permiso una sola vez para instalar lo que falte desde fuentes oficiales, creará tu perfil en `perfil/` y te propondrá tu primer video.
+KitDirector está en **beta**. Hay pruebas unitarias para parte de la lógica, pero la instalación en un equipo limpio y la producción de un video de principio a fin aún están pendientes.
+
+- [x] Separación entre motor y perfil de usuario
+- [x] Instrucciones comunes para varios agentes
+- [ ] Prueba completa en un equipo limpio
+- [ ] Video de demostración
+
+## Estructura
+
+```text
+AGENTS.md          Instrucciones para el agente
+.agents/skills/    Criterios editoriales por etapa
+apps/              Research, AutoEdit, Motion y automatización
+perfil/            Identidad de tu canal
+proyectos/         Un espacio de trabajo por video
+scripts/           Diagnóstico, instalación y arranque
+tests/             Pruebas unitarias
+```
 
 ## Seguridad y privacidad
-- Nunca subas archivos `.env`, claves de API ni contenido privado de `perfil/` o `proyectos/` a un repositorio público.
-- Revisa [`apps/research/CLAVE_YOUTUBE.md`](apps/research/CLAVE_YOUTUBE.md) para configurar tu clave personal de YouTube Data API v3 en `apps/research/.env`.
 
-## Estructura del proyecto
-- `AGENTS.md`: única fuente de instrucciones (`CLAUDE.md` apunta a él).
-- `perfil/`: identidad del canal del usuario (plantillas base en `perfil/_plantillas/`).
-- `proyectos/`: carpetas de trabajo por cada video.
-- `apps/`: motores locales (`research`, `autoedit`, `motion`, `automatizacion`).
-- `.agents/skills/`: flujos y criterios editoriales por etapa.
-- `scripts/`: diagnóstico (`diagnostico.ps1`), instalación idempotente (`instalar.ps1`) y arranque (`iniciar.ps1`).
-- `tests/`: pruebas unitarias offline (`python -m unittest discover -s tests`).
+No subas archivos `.env`, claves ni el contenido de `perfil/` o `proyectos/`. Para configurar tu clave de YouTube, lee la [guía](apps/research/CLAVE_YOUTUBE.md).
+
+## Licencia
+
+Código bajo licencia [MIT](LICENSE). Los componentes de terceros conservan sus propias licencias.
