@@ -12,6 +12,7 @@ Un kit para llevar tu idea desde la investigación hasta el video, con tu propio
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-blue" alt="Windows 10 y 11">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/licencia-MIT-green" alt="Licencia MIT">
+  <img src="https://img.shields.io/badge/costo-herramientas%20gratuitas-brightgreen" alt="Pensado para herramientas gratuitas">
 </p>
 
 ## ¿Qué problema resuelve?
@@ -31,6 +32,16 @@ Producir un video obliga a saltar entre investigación, guion, edición y animac
 | 🎬 **Dirigir** | Plan de escenas y revisión del texto para voz |
 | ✨ **Animar** | Motion graphics con HyperFrames |
 | 🎞️ **Editar** | Montaje con FFmpeg y transcripción local con Whisper |
+
+## 💸 Sin suscripciones obligatorias
+
+KitDirector está pensado para funcionar con herramientas y planes gratuitos:
+
+- **Agente:** Antigravity CLI (`agy`) con su plan gratuito.
+- **Edición y transcripción:** FFmpeg y Whisper, en tu propio equipo.
+- **Investigación:** YouTube Data API, dentro de su cuota gratuita.
+
+Los planes gratuitos tienen límites que pueden cambiar. El consumo de un video completo aún no se ha medido. Claude Code y otros servicios opcionales pueden ser de pago.
 
 ## Empieza en 3 pasos
 
